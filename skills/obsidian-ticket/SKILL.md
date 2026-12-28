@@ -5,12 +5,12 @@ description: Turn a settled project decision or a bounded research experiment in
 
 # Prepare a ticket for a fresh session
 
-Read the project outcome, relevant requirement, latest decision, interface notes, research evidence and applicable repository instructions. Use the requested vault and implementation repo. Resolve uncertain locations before editing. For a preview, return the ticket in chat.
+Read the project outcome, relevant requirement, latest decision, design note from `obsidian-design` or equivalent contracts, research evidence and applicable repository instructions. Use the requested vault and implementation repo. Resolve uncertain locations before editing. For a preview, return the ticket in chat.
 
 ## Decide what is ready
 
 - Identify the smallest independently reviewable change with a testable result. For a larger request, split by outcomes and state the order, shared contracts and ownership conflicts.
-- If the solution still depends on an unresolved choice, describe the blocking question. When a measurement can settle it, prepare an experiment ticket with a decision rule. Keep dependent implementation work blocked.
+- Trace the assigned work to the design's input, output, failure behavior and acceptance criteria. If a required interface or architectural choice is missing, name the decision for `obsidian-design`. When a measurement can settle it, prepare an experiment ticket with a decision rule. Keep dependent implementation work blocked.
 - Inspect the actual repo for current paths, entry points and verification commands. Mark new paths and proposed commands explicitly. If creating the command is part of the work, include that step and how to verify it. Record absent access, unknown revisions or missing prerequisites where they affect execution.
 
 ## Write the handoff

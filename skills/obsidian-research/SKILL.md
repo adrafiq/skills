@@ -20,4 +20,4 @@ In the same findings note, compare viable options against the original outcome a
 
 When measurement could change the choice, specify the smallest decisive experiment, including input, environment, observable result, failure threshold and how each result affects the choice. Run it only within the requested scope. Report actual results separately.
 
-Link the note back to the question and any existing decision or work it affects. Update the queue link and status when maintaining the vault. Return the finding, confidence limits and next decision. Keep the research turn bounded to this question.
+Link the note back to the question and any existing decision or work it affects. Update the queue link and status when maintaining the vault. For `obsidian-design`, identify the outcome, supported choices, constraints, affected interfaces and unresolved questions. If the choice depends on measurement, give `obsidian-ticket` the experiment and decision rule. Return the finding, confidence limits and next decision. Keep the research turn bounded to this question.

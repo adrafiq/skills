@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Install the four Obsidian workflow skills from this checkout."""
+"""Install the Obsidian project workflow skills from this checkout."""
 
 import argparse
 import shutil
@@ -9,7 +9,13 @@ from tempfile import TemporaryDirectory
 
 
 SOURCE = Path(__file__).resolve().parent / "skills"
-SKILLS = ("obsidian-frame", "obsidian-research", "obsidian-ticket", "obsidian-validate")
+SKILLS = (
+    "obsidian-frame",
+    "obsidian-research",
+    "obsidian-design",
+    "obsidian-ticket",
+    "obsidian-validate",
+)
 CLIENTS = ("codex", "claude", "opencode")
 
 
