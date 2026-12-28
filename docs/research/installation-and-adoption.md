@@ -2,7 +2,13 @@
 
 **Recommendation · 29 December 2026**
 
-Lead with a project-scoped install from a hosted Git repository. Follow it immediately with a chat prompt that produces a useful result without requiring a configured vault. Keep the Python installer for downloaded archives. Our local experiment found that the existing package layout already works with the Skills CLI. A hosted installation still needs a published URL and a test from a clean project. [Local experiment](#what-worked-with-our-package)
+Lead with a project-scoped install from a hosted Git repository. Follow it immediately with a chat prompt that produces a useful result without requiring a configured vault. Keep the Python installer for downloaded archives. [Local experiment](#what-worked-with-our-package)
+
+**Publication follow-up** — We published the [quickstart and example vault](https://github.com/adrafiq/skills/commit/03be4e88c19b50a4c9cfe0673a4fdf127f1cb573). In a clean project, the command below installed all five skills from GitHub. We compared both installed directory trees with the source, verified the bundled research fallback and ran the café replay from the downloaded GitHub ZIP. This verifies distribution. First-use testing with new users remains open.
+
+```sh
+npx skills add adrafiq/skills --skill 'obsidian-*' -a codex claude-code opencode --copy -y
+```
 
 ## Which repositories were compared
 
@@ -59,10 +65,10 @@ The experiment covered a local source and a clean project. Repository download, 
 
 ### In your terminal
 
-After publication, replace `OWNER/REPO` with the actual GitHub repository and exercise the command before promoting it. Run from the project where the skills should be available. The proposed interactive route keeps user choices visible. The earlier local test used explicit client and copy flags. [Skills CLI source formats and options](https://github.com/vercel-labs/skills/blob/main/docs/commands.md)
+Run from the project where the skills should be available. The interactive route keeps user choices visible. The hosted test above used explicit client and copy flags. [Skills CLI source formats and options](https://github.com/vercel-labs/skills/blob/main/docs/commands.md)
 
 ```sh
-npx skills add OWNER/REPO
+npx skills add adrafiq/skills
 ```
 
 Choose your client and project scope. To inspect the available skills first, append `--list`. To start with one, append `--skill obsidian-frame`. For an extracted ZIP, run `python3 install.py all --project "/path/to/project"` from the package folder. The Python route uses the local files and checks existing copies for conflicts. [Python installer](../../install.py)
