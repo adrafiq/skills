@@ -44,6 +44,25 @@ Separate the ideas and give me one question to investigate first.
 
 **You should see** a proposed outcome, a breakdown of the ideas and one question you can test. Compare it with the [example brief](../../examples/cafe/01%20Brief.md). When you're ready to save, tell the agent which writable vault folder to use. Give it the code repository path too if the two live separately. The skills work directly with Markdown files.
 
+## What happens next?
+
+The decision owner accepts a proposal. An agent can record that choice in the vault or make it within authority the owner has explicitly delegated.
+
+| Where you are | What to do next |
+| --- | --- |
+| The recommendation is ready to accept | Tell the agent in plain language, “I accept option B for the pilot. Record who decided, when, why and which evidence supports it.” Use `obsidian-design` to work out any remaining interfaces, then `obsidian-ticket` for implementation. |
+| A measurement could change the decision | Keep the proposal open. Use `obsidian-ticket` to specify the smallest experiment, its inputs and which result would favor each option. |
+| The experiment is ready to run | If the test exists, ask `obsidian-validate` to run it and record the results. If it needs building, give the ticket to your coding agent first. |
+| The results are in | Compare them with the agreed decision rule. The owner can accept or reject the proposal, or request a specific follow-up if the evidence is inconclusive. Link the outcome to the evidence note. |
+
+For example, try this with the [café experiment ticket](../../examples/cafe/04%20Ticket.md) in a local copy of this repository.
+
+```text
+$obsidian-validate Run CAF-01 using examples/cafe/replay.py.
+Compare both queues and on-site p90 with the decision rule in 03 Design.
+Show me the results in chat and leave the pilot decision open.
+```
+
 ## Follow a project from idea to evidence
 
 Open [examples/cafe](../../examples/cafe) as a vault in Obsidian and select **Project Story.canvas**. Each card links to a working note. On GitHub, use the links below.
