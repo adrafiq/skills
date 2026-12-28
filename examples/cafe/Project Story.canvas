@@ -1,0 +1,106 @@
+{
+  "nodes": [
+    {
+      "id": "stage0",
+      "type": "text",
+      "x": 0,
+      "y": 0,
+      "width": 380,
+      "height": 244,
+      "color": "5",
+      "text": "**Frame**\n\n## What should move faster?\n\nSeparate cashier and pickup waits. Keep staffing fixed.\n\n[[01 Brief|Open the frame note →]]"
+    },
+    {
+      "id": "stage1",
+      "type": "text",
+      "x": 490,
+      "y": 0,
+      "width": 380,
+      "height": 244,
+      "color": "5",
+      "text": "**Research**\n\n## Where does the wait go?\n\nTrack both queues and the time from arrival to collection.\n\n[[02 Research|Open the research note →]]"
+    },
+    {
+      "id": "stage2",
+      "type": "text",
+      "x": 980,
+      "y": 0,
+      "width": 380,
+      "height": 244,
+      "color": "6",
+      "text": "**Design**\n\n## Replay the rush twice\n\nKeep the same four orders. Let A submit early in one run.\n\n[[03 Design|Open the design note →]]"
+    },
+    {
+      "id": "stage3",
+      "type": "text",
+      "x": 980,
+      "y": 390,
+      "width": 380,
+      "height": 244,
+      "color": "3",
+      "text": "**Ticket**\n\n## Give an agent the checks\n\nHand-check order A and test the empty cohort and duplicate IDs.\n\n[[04 Ticket|Open the ticket note →]]"
+    },
+    {
+      "id": "stage4",
+      "type": "text",
+      "x": 490,
+      "y": 390,
+      "width": 380,
+      "height": 244,
+      "color": "4",
+      "text": "**Validate**\n\n## Did the whole visit improve?\n\nOn-site p90 fell from 120 to 95 seconds in the synthetic example.\n\n[[05 Evidence|Open the validate note →]]"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "x": 0,
+      "y": 390,
+      "width": 380,
+      "height": 244,
+      "text": "**Next question**\n\n## Does this hold at rush hour?\n\nTry a busier sample with different arrival times and preorder rates. Check whether pickup congestion increases.\n\n[[02 Research|Revisit the assumptions →]]"
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge1",
+      "fromNode": "stage0",
+      "toNode": "stage1",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "edge2",
+      "fromNode": "stage1",
+      "toNode": "stage2",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "edge3",
+      "fromNode": "stage2",
+      "toNode": "stage3",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "edge4",
+      "fromNode": "stage3",
+      "toNode": "stage4",
+      "fromSide": "left",
+      "toSide": "right",
+      "toEnd": "arrow",
+      "label": "Run replay.py"
+    },
+    {
+      "id": "nextQuestion",
+      "fromNode": "stage4",
+      "fromSide": "left",
+      "toNode": "next",
+      "toSide": "right",
+      "toEnd": "arrow"
+    }
+  ]
+}
