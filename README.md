@@ -1,94 +1,55 @@
-# Obsidian Project Workflow
+# Adil Rafique’s agent skills
 
-Turn a rough idea into a decision, a ticket another agent can pick up, and evidence that the result works. Five skills keep the reasoning in linked Markdown notes across Codex, Claude Code and OpenCode sessions.
+I keep the skills I use across my workflows here. Each skill handles one task. You can install it on its own or choose a workflow to see how the skills work together in Codex, Claude Code and OpenCode.
 
-> **Idea** — “Our café has a long morning line. Should we try preorders, change shifts or track inventory?”
->
-> **First question** — “Would preorders reduce the cashier line without increasing pickup waits?”
+## Workflows
 
-[Explore the example vault](examples/cafe) · [See the measured result](examples/cafe/05%20Evidence.md) · [Install from a ZIP](#offline-install)
+| Workflow | What you can do | Try it |
+| --- | --- | --- |
+| [Obsidian project workflow](docs/workflows/obsidian.md) | Turn an idea into a research question, a design, an agent ticket and a record of what passed validation. | [First prompt](docs/workflows/obsidian.md#2-in-your-agent) · [Example vault](examples/cafe) |
 
-## Quick start
+## Install
 
-### 1. In your terminal
+Run these commands from your project directory with [Node.js 22.20+ and the Skills CLI](https://github.com/vercel-labs/skills). Choose the option that fits how much you want to install.
 
-Open the project folder where you want to use the skills. With [Node.js 22.20+ and the Skills CLI](https://github.com/vercel-labs/skills), run this command and choose your client and project scope when prompted.
-
-```sh
-npx skills add adrafiq/skills
-```
-
-To preview the five names first, append `--list`. For just the first skill, append `--skill obsidian-frame`. For the full set across our three clients in the current project, use this explicit alternative.
+**Browse the collection** before installing anything.
 
 ```sh
-npx skills add adrafiq/skills --skill 'obsidian-*' -a codex claude-code opencode --copy -y
+npx skills add adrafiq/skills --list
 ```
 
-### 2. In your agent
+**Install one skill** by its name. For example, `obsidian-frame` helps you scope an idea.
 
-Start a fresh chat in the same project. Try this prompt in Codex, or replace the first word using the table below. The preview works before you set up a vault.
+```sh
+npx skills add adrafiq/skills --skill obsidian-frame
+```
+
+**Install a workflow** by its prefix. This example selects the Obsidian skills.
+
+```sh
+npx skills add adrafiq/skills --skill 'obsidian-*'
+```
+
+Choose your client and scope when prompted. Use `-g` for a personal installation across projects. For an offline install, see the [Obsidian ZIP instructions](docs/workflows/obsidian.md#offline-install).
+
+## First run
+
+Start a chat in the same project. For the Obsidian example, try this in Codex.
 
 ```text
-$obsidian-frame My café has a long morning line. I'm considering
-preorders, shift changes and inventory tracking. Preview a brief in chat.
-Separate the ideas and give me one question to investigate first.
+$obsidian-frame I want to shorten the morning line at my café.
+I'm considering preorders, shift changes and inventory tracking.
+Preview a brief in chat and give me one question to investigate first.
 ```
 
-| Client | Start the prompt with |
-| --- | --- |
-| [Codex](https://developers.openai.com/codex/skills/) | `$obsidian-frame` |
-| [Claude Code](https://code.claude.com/docs/en/skills) | `/obsidian-frame` |
-| [OpenCode V2](https://opencode.ai/docs/skills/) | `@obsidian-frame` or ask your agent to load `obsidian-frame` by name |
+In Claude Code, start with `/obsidian-frame`. In OpenCode V2, use `@obsidian-frame`. You can try the preview before setting up a vault. [Compare your result with the example brief](examples/cafe/01%20Brief.md).
 
-**You should see** a proposed outcome, a breakdown of the ideas and one question you can test. Compare it with the [example brief](examples/cafe/01%20Brief.md). When you're ready to save, tell the agent which writable vault folder to use. Give it the code repository path too if the two live separately. The skills work directly with Markdown files.
+## Find a skill
 
-## Follow a project from idea to evidence
-
-Open [examples/cafe](examples/cafe) as a vault in Obsidian and select **Project Story.canvas**. Each card links to a working note. On GitHub, use the links below.
-
-```mermaid
-flowchart LR
-    A[Frame] --> B[Research] --> C[Design] --> D[Ticket]
-    D --> E[Build or run] --> F[Validate]
-    F -. New question .-> B
-```
-
-| Skill | What to ask next | Example output |
-| --- | --- | --- |
-| [obsidian-frame](skills/obsidian-frame/SKILL.md) | Which parts of this idea belong together? | [A measurable outcome](examples/cafe/01%20Brief.md) |
-| [obsidian-research](skills/obsidian-research/SKILL.md) | What can we establish from sources and what needs a local measurement? | [A question about two queues](examples/cafe/02%20Research.md) |
-| [obsidian-design](skills/obsidian-design/SKILL.md) | How do we compare both scenarios using the same orders? | [Inputs, ordering rules and decision criteria](examples/cafe/03%20Design.md) |
-| [obsidian-ticket](skills/obsidian-ticket/SKILL.md) | Give a fresh agent the experiment and its acceptance checks. | [An executable handoff](examples/cafe/04%20Ticket.md) |
-| [obsidian-validate](skills/obsidian-validate/SKILL.md) | Run the experiment and compare the outcome to the agreed criteria. | [Observed timings and limits](examples/cafe/05%20Evidence.md) |
-
-The implementation agent builds from the ticket using your normal coding workflow. This example includes the [completed replay](examples/cafe/replay.py). To reproduce it, download the [repository ZIP](https://github.com/adrafiq/skills/archive/refs/heads/main.zip) or clone the repo. Run this from its root with Python 3.9+.
-
-```sh
-python3 examples/cafe/replay.py
-```
-
-With four synthetic orders, the slowest customer's time on site falls from **120 to 95 seconds**. The evidence note explains what still needs testing in a busy café.
-
-## Offline install
-
-Extract the [ZIP](https://github.com/adrafiq/skills/archive/refs/heads/main.zip), open a terminal in the folder containing `install.py`, and use Python 3.9+. This route uses the standard library and copies files to personal skill folders by default.
-
-| Target | Command | Personal destination |
-| --- | --- | --- |
-| All three | `python3 install.py all` | All paths below |
-| Codex | `python3 install.py codex` | `~/.agents/skills/` |
-| Claude Code | `python3 install.py claude` | `~/.claude/skills/` |
-| OpenCode | `python3 install.py opencode` | `~/.config/opencode/skills/` |
-
-Append `--dry-run` to preview changes or `--project "/path/to/project"` for an existing project. That uses `.agents/skills/`, `.claude/skills/` and `.opencode/skills/` under the chosen directory. OpenCode also discovers shared locations.
+- [Skill definitions](skills/) live in `skills/<workflow>-<action>/SKILL.md`. The folder name is the installable skill name.
+- [Workflow guides](docs/workflows/) explain when to use each skill, how the steps connect and what a successful result looks like.
+- [Examples](examples/) show the inputs, working files and results for a specific use case.
 
 ## Verify, update and remove
 
-Use the same installation method and scope for maintenance.
-
-- **Skills CLI** — Run `npx skills list` in the project. Look for the five names in the table. Check for updates with `npx skills check`. To update or remove one skill, use `npx skills update obsidian-frame` or `npx skills remove obsidian-frame` and substitute the installed name. For personal installations, include `-g`. [CLI command reference](https://github.com/vercel-labs/skills/blob/main/docs/commands.md)
-- **Python installer** — Repeat the install command with `--dry-run`. Identical copies are reported as installed. To upgrade a changed folder, compare it with the new release and move the old copy outside the skills directory before reinstalling. To uninstall, remove only the five named skill folders from the selected destinations.
-- **Missing skills** — Confirm the project path and scope, then reopen the client. If you see duplicate entries, check for both personal and project copies before removing any.
-- **Research** — `obsidian-research` reuses the installed `research` skill or reads the [bundled fallback](skills/obsidian-research/references/research.md). It uses a background researcher where supported and reports when it has to research directly. The fallback stays inside the wrapper.
-
-[Read the installation and adoption research](docs/research/installation-and-adoption.md)
+Run `npx skills list` to see what’s installed and `npx skills check` to check for updates. To manage one skill, use `npx skills update obsidian-frame` or `npx skills remove obsidian-frame`, substituting its name. Use the same scope as the original install. [Skills CLI reference](https://github.com/vercel-labs/skills/blob/main/docs/commands.md)

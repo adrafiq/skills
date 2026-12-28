@@ -1,4 +1,6 @@
-# How people can install and try Obsidian Project Workflow
+# Installation and adoption research for the Obsidian workflow
+
+This study covers the first workflow in [Adil Rafique’s skills collection](../../README.md). For current installation instructions and examples, see the [Obsidian workflow guide](../workflows/obsidian.md).
 
 **Recommendation · 29 December 2026**
 
@@ -40,7 +42,7 @@ I used GitHub’s **Most stars** view for the agent-skills topic and reviewed en
 
 ## What worked with our package
 
-The local repository was at `a057cfa` with no Git remote configured. At that revision the [README](../../README.md) introduced five skills and their interactions before the install command on line 20. The first prompt appeared on line 47 and assumed a Café project in the user's vault. The [Python installer](../../install.py) defaults to personal scope. Its `--project` flag selects a project directory. A project-scoped quickstart would narrow the first trial to one workspace.
+The local repository was at `a057cfa` with no Git remote configured. At that revision the [README](https://github.com/adrafiq/skills/blob/a057cfa/README.md) introduced five skills and their interactions before the install command on line 20. The first prompt appeared on line 47 and assumed a Café project in the user's vault. The [Python installer](../../install.py) defaults to personal scope. Its `--project` flag selects a project directory. A project-scoped quickstart would narrow the first trial to one workspace.
 
 I ran the locally cached Vercel Skills CLI **1.9.0** directly with Node, with telemetry disabled, from an empty temporary project. The equivalents below use `npx` for reproduction. Replace the filesystem path with the extracted repository location. The current upstream README specifies Node.js 22.20 or later. [CLI prerequisites](https://github.com/vercel-labs/skills) · [Command reference](https://github.com/vercel-labs/skills/blob/main/docs/commands.md)
 
